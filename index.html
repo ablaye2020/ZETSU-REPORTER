@@ -1,831 +1,309 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>ZETSU REPORTER | Générateur de blocage WhatsApp</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>ZETSU REPORTER</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins','Segoe UI',system-ui,sans-serif;min-height:100vh;background:#000;position:relative;display:flex;align-items:center;justify-content:center;padding:1.5rem;padding-bottom:4rem;overflow-x:hidden}
 
-        body {
-            font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
-            min-height: 100vh;
-            background: #000;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            padding-bottom: 4rem;
-            overflow-x: hidden;
-        }
+/* ===== FOND DE SECOURS ANIMÉ (toujours visible derrière) ===== */
+body::before{content:'';position:fixed;inset:0;z-index:-3;
+background:
+  radial-gradient(circle at 20% 30%, #ff6600 0%, transparent 40%),
+  radial-gradient(circle at 80% 70%, #ff0066 0%, transparent 40%),
+  radial-gradient(circle at 50% 50%, #6600ff 0%, transparent 50%),
+  radial-gradient(circle at 10% 90%, #00ccff 0%, transparent 40%),
+  #050510;
+background-size:200% 200%;
+animation:bgFallback 12s ease infinite;}
+@keyframes bgFallback{
+  0%,100%{background-position:0% 0%,100% 100%,50% 50%,0% 100%}
+  50%{background-position:100% 50%,0% 30%,30% 70%,100% 0%}
+}
 
-        /* ========== IMAGE DE FOND ANIMÉE SPECTACULAIRE ========== */
-        .bg-image {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('382B7C6E-FE95-4133-8E58-31505D0418D2.jpeg') no-repeat center 20%/cover;
-            z-index: -2;
-            filter: brightness(0.95) contrast(1.05);
-            animation: bgZoomPulse 6s ease-in-out infinite,
-                       bgRotate 20s linear infinite,
-                       bgShift 12s ease-in-out infinite;
-            will-change: transform, filter;
-        }
+/* ===== IMAGE DE FOND ANIMÉE ===== */
+.bg-image{position:fixed;inset:0;
+background:url('382B7C6E-FE95-4133-8E58-31505D0418D2.jpeg') no-repeat center 20%/cover;
+background-color:transparent;
+z-index:-2;filter:brightness(.95) contrast(1.05);
+animation:bgZoomPulse 6s ease-in-out infinite,bgShift 12s ease-in-out infinite;
+will-change:transform,filter;}
+@keyframes bgZoomPulse{
+  0%,100%{transform:scale(1);filter:brightness(.95) contrast(1.05) saturate(1)}
+  25%{transform:scale(1.08) rotate(1deg);filter:brightness(1.05) contrast(1.15) saturate(1.3)}
+  50%{transform:scale(1.03) rotate(-1deg);filter:brightness(1) contrast(1.2) saturate(1.2)}
+  75%{transform:scale(1.1) rotate(1.5deg);filter:brightness(1.1) contrast(1.1) saturate(1.4)}
+}
+@keyframes bgShift{0%,100%{background-position:center 20%}33%{background-position:52% 18%}66%{background-position:48% 22%}}
+.bg-image::after{content:'';position:absolute;inset:0;
+background:radial-gradient(circle at 30% 40%,rgba(255,200,100,.08) 0,transparent 50%),
+radial-gradient(circle at 70% 60%,rgba(255,100,100,.08) 0,transparent 50%),
+radial-gradient(circle at 50% 80%,rgba(100,150,255,.06) 0,transparent 50%);
+animation:bgLights 5s ease-in-out infinite alternate;pointer-events:none;}
+@keyframes bgLights{0%{opacity:.3;transform:scale(1)}100%{opacity:.9;transform:scale(1.15)}}
 
-        @keyframes bgZoomPulse {
-            0%, 100% {
-                transform: scale(1) rotate(0deg);
-                filter: brightness(0.95) contrast(1.05) saturate(1);
-            }
-            25% {
-                transform: scale(1.08) rotate(1deg);
-                filter: brightness(1.05) contrast(1.15) saturate(1.3);
-            }
-            50% {
-                transform: scale(1.03) rotate(-1deg);
-                filter: brightness(1) contrast(1.2) saturate(1.2);
-            }
-            75% {
-                transform: scale(1.1) rotate(1.5deg);
-                filter: brightness(1.1) contrast(1.1) saturate(1.4);
-            }
-        }
+.overlay-light{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:-1;animation:overlayPulse 4s ease-in-out infinite}
+@keyframes overlayPulse{0%,100%{background:rgba(0,0,0,.35)}50%{background:rgba(0,0,0,.25)}}
 
-        @keyframes bgRotate {
-            0% { transform: scale(1.05) rotate(0deg); }
-            50% { transform: scale(1.08) rotate(2deg); }
-            100% { transform: scale(1.05) rotate(0deg); }
-        }
+/* ===== JOY BOY ===== */
+.joy-boy-footer{position:fixed;bottom:0;left:0;width:100%;text-align:center;z-index:20;padding:.8rem 1rem;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.85) 0,rgba(0,0,0,.4) 60%,transparent 100%)}
+.joy-boy-text{font-family:'Impact','Arial Black',sans-serif;font-size:clamp(2rem,8vw,5rem);font-weight:900;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(90deg,#ffcc00,#ff6600,#ff0066,#ffcc00,#ff6600);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;animation:joyBoyRainbow 2.5s linear infinite,joyBoyPulse 1.8s ease-in-out infinite;text-shadow:0 0 20px rgba(255,150,50,.4)}
+@keyframes joyBoyRainbow{0%{background-position:0 50%}100%{background-position:300% 50%}}
+@keyframes joyBoyPulse{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.05) rotate(-1deg)}50%{transform:scale(1.02) rotate(1deg)}75%{transform:scale(1.07) rotate(-.5deg)}}
 
-        @keyframes bgShift {
-            0%, 100% {
-                background-position: center 20%;
-            }
-            33% {
-                background-position: 52% 18%;
-            }
-            66% {
-                background-position: 48% 22%;
-            }
-        }
-
-        /* Effet de particules lumineuses animées */
-        .bg-image::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 30% 40%, rgba(255, 200, 100, 0.08) 0%, transparent 50%),
-                        radial-gradient(circle at 70% 60%, rgba(255, 100, 100, 0.08) 0%, transparent 50%),
-                        radial-gradient(circle at 50% 80%, rgba(100, 150, 255, 0.06) 0%, transparent 50%);
-            animation: bgLights 5s ease-in-out infinite alternate;
-            pointer-events: none;
-        }
-
-        @keyframes bgLights {
-            0% { opacity: 0.3; transform: scale(1); }
-            100% { opacity: 0.9; transform: scale(1.15); }
-        }
-
-        .overlay-light {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.35);
-            z-index: -1;
-            animation: overlayPulse 4s ease-in-out infinite;
-        }
-
-        @keyframes overlayPulse {
-            0%, 100% { background: rgba(0, 0, 0, 0.35); }
-            50% { background: rgba(0, 0, 0, 0.25); }
-        }
-
-        /* ========== JOY BOY EN BAS ========== */
-        .joy-boy-footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            z-index: 20;
-            padding: 0.8rem 1rem;
-            pointer-events: none;
-            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
-        }
-
-        .joy-boy-text {
-            font-family: 'Impact', 'Arial Black', 'Poppins', sans-serif;
-            font-size: clamp(2rem, 8vw, 5rem);
-            font-weight: 900;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #ffcc00, #ff6600, #ff0066, #ffcc00, #ff6600);
-            background-size: 300% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            display: inline-block;
-            animation: joyBoyRainbow 2.5s linear infinite,
-                       joyBoyPulse 1.8s ease-in-out infinite,
-                       joyBoyGlow 2s ease-in-out infinite alternate;
-            text-shadow: 0 0 20px rgba(255, 150, 50, 0.4);
-            filter: drop-shadow(0 0 10px rgba(255, 200, 100, 0.5));
-            will-change: transform, filter;
-        }
-
-        @keyframes joyBoyRainbow {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 300% 50%; }
-        }
-
-        @keyframes joyBoyPulse {
-            0%, 100% { transform: scale(1) rotate(0deg); }
-            25% { transform: scale(1.05) rotate(-1deg); }
-            50% { transform: scale(1.02) rotate(1deg); }
-            75% { transform: scale(1.07) rotate(-0.5deg); }
-        }
-
-        @keyframes joyBoyGlow {
-            0% {
-                filter: drop-shadow(0 0 10px rgba(255, 200, 100, 0.5)) drop-shadow(0 0 20px rgba(255, 100, 100, 0.3));
-            }
-            100% {
-                filter: drop-shadow(0 0 25px rgba(255, 150, 50, 0.9)) drop-shadow(0 0 40px rgba(255, 80, 80, 0.6));
-            }
-        }
-
-        .joy-boy-text span {
-            display: inline-block;
-            animation: joyBoyLetter 1.5s ease-in-out infinite;
-        }
-
-        .joy-boy-text span:nth-child(1) { animation-delay: 0s; }
-        .joy-boy-text span:nth-child(2) { animation-delay: 0.15s; }
-        .joy-boy-text span:nth-child(3) { animation-delay: 0.3s; }
-        .joy-boy-text span:nth-child(4) { animation-delay: 0.45s; }
-        .joy-boy-text span:nth-child(5) { animation-delay: 0.6s; }
-        .joy-boy-text span:nth-child(6) { animation-delay: 0.75s; }
-        .joy-boy-text span:nth-child(7) { animation-delay: 0.9s; }
-
-        @keyframes joyBoyLetter {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-8px) scale(1.1); }
-        }
-
-        /* ========== RESTE DU STYLE ========== */
-        .zetsu-world {
-            max-width: 1450px;
-            width: 100%;
-            position: relative;
-            z-index: 5;
-        }
-
-        .luffy-banner {
-            width: 100%;
-            background: rgba(0, 0, 0, 0.55);
-            backdrop-filter: blur(6px);
-            border-radius: 2rem 2rem 0 0;
-            padding: 0.7rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 18px;
-            margin-bottom: 2rem;
-            border-bottom: 2px solid rgba(255, 200, 100, 0.25);
-        }
-        .luffy-banner img {
-            height: 70px;
-            width: 70px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid #ffcc66;
-            box-shadow: 0 0 25px rgba(255, 200, 100, 0.3);
-            animation: pulseGlow 2s ease-in-out infinite;
-            background: #1a1a2a;
-        }
-        .luffy-banner h1 {
-            color: #ffdd99;
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-shadow: 0 0 15px rgba(255, 200, 100, 0.15);
-        }
-        .luffy-banner span {
-            color: #ff8844;
-        }
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 20px rgba(255, 200, 100, 0.2); transform: scale(1); }
-            50% { box-shadow: 0 0 40px rgba(255, 200, 100, 0.4); transform: scale(1.03); }
-        }
-
-        .reporter-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-            justify-content: center;
-        }
-
-        .card {
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(10px);
-            border-radius: 2rem;
-            padding: 2rem 1.8rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.8);
-            border: none;
-        }
-
-        .user-zone {
-            flex: 2.2;
-            min-width: 300px;
-        }
-
-        .admin-zone {
-            flex: 1.4;
-            min-width: 300px;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(14px);
-        }
-
-        .logo {
-            font-size: 2.8rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #EEEEEE, #AAAAAA, #FFFFFF);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.3rem;
-            text-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
-        }
-
-        .tagline {
-            color: #dddddd;
-            font-weight: 500;
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-            padding-left: 0.9rem;
-            opacity: 0.95;
-        }
-
-        .quick-btns {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 1.5rem;
-        }
-        .quick-btns button {
-            padding: 0.9rem 1rem;
-            border-radius: 2rem;
-            border: none;
-            font-weight: 700;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: 0.2s;
-            color: white;
-            text-align: left;
-        }
-        .quick-btns button:hover {
-            transform: scale(0.97);
-        }
-        .btn-victim {
-            background: linear-gradient(100deg, #8b1a1a, #4a0808);
-            border: 1px solid #ff4444;
-        }
-        .btn-parent {
-            background: linear-gradient(100deg, #1a4a6e, #0a2a4a);
-            border: 1px solid #4488ff;
-        }
-        .btn-business {
-            background: linear-gradient(100deg, #5a3a1a, #3a2a0a);
-            border: 1px solid #ffaa44;
-        }
-        .btn-admin-msg {
-            background: linear-gradient(100deg, #4a1a4a, #2a0a2a);
-            border: 1px solid #cc66ff;
-        }
-
-        .input-group {
-            margin-bottom: 1.2rem;
-        }
-        .input-group label {
-            display: block;
-            color: #dddddd;
-            font-weight: 500;
-            margin-bottom: 0.4rem;
-            font-size: 0.85rem;
-        }
-        .input-group input {
-            width: 100%;
-            background: rgba(20, 18, 25, 0.9);
-            border: none;
-            border-radius: 2rem;
-            padding: 0.8rem 1.2rem;
-            color: #ffffff;
-            font-size: 0.95rem;
-            font-family: monospace;
-            transition: 0.25s;
-            outline: none;
-        }
-        .input-group input:focus {
-            box-shadow: 0 0 0 2px rgba(200, 200, 200, 0.4);
-            background: #1a1a2a;
-        }
-
-        .btn-primary {
-            background: linear-gradient(100deg, #3a3a3a, #1a1a1a);
-            border: none;
-            width: 100%;
-            padding: 0.8rem;
-            border-radius: 3rem;
-            font-weight: 800;
-            font-size: 1rem;
-            color: white;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-primary:hover {
-            background: linear-gradient(100deg, #555, #2a2a2a);
-            transform: translateY(-2px);
-        }
-
-        .coding-message-container {
-            margin-top: 1.5rem;
-            background: rgba(0, 0, 0, 0.6);
-            border-radius: 1.8rem;
-            padding: 1rem;
-        }
-        .generated-message {
-            background: #0a0a0acc;
-            border-radius: 1.5rem;
-            padding: 1.2rem;
-            font-family: 'Courier New', monospace;
-            font-size: 0.75rem;
-            line-height: 1.5;
-            color: #f0f0f0;
-            white-space: pre-wrap;
-            max-height: 450px;
-            overflow-y: auto;
-        }
-        .typing-cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1.2rem;
-            background-color: #ff4444;
-            vertical-align: middle;
-            animation: blink 1s step-end infinite;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .btn-icon-group {
-            display: flex;
-            gap: 12px;
-            margin-top: 1rem;
-        }
-        .btn-secondary {
-            background: #2c2e3e;
-            border: none;
-            padding: 0.6rem;
-            border-radius: 2rem;
-            font-weight: 600;
-            color: #ffdd99;
-            cursor: pointer;
-            flex: 1;
-        }
-        .btn-wa {
-            background: #25D366;
-            color: #000;
-        }
-
-        .badge-admin {
-            background: #444;
-            padding: 0.2rem 0.8rem;
-            border-radius: 2rem;
-            font-size: 0.7rem;
-            color: #ffd966;
-        }
-        .admin-lock {
-            background: #111;
-            border-radius: 2rem;
-            padding: 0.8rem;
-            margin-bottom: 1rem;
-        }
-        .admin-lock input {
-            background: #2a2a2a;
-            border: none;
-            border-radius: 2rem;
-            padding: 0.5rem 1rem;
-            color: white;
-            width: 70%;
-        }
-        .admin-lock input::placeholder {
-            color: #666;
-        }
-        .admin-lock button {
-            background: #666;
-            border: none;
-            border-radius: 2rem;
-            padding: 0.5rem 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            color: white;
-        }
-        .admin-content {
-            display: none;
-        }
-        .admin-content.active {
-            display: block;
-        }
-
-        .admin-gen-area {
-            background: #1a0a1a;
-            border-radius: 1.2rem;
-            padding: 1rem;
-            margin: 0.8rem 0;
-            border-left: 3px solid #cc66ff;
-        }
-        .admin-gen-area .admin-msg-preview {
-            font-family: 'Courier New', monospace;
-            font-size: 0.6rem;
-            color: #ffddbb;
-            white-space: pre-wrap;
-            max-height: 150px;
-            overflow-y: auto;
-        }
-
-        .support-item {
-            background: #1e1a1fcc;
-            border-radius: 1.2rem;
-            padding: 0.8rem;
-            margin-bottom: 0.8rem;
-            font-family: 'Courier New', monospace;
-            font-size: 0.65rem;
-            color: #f5cfb5;
-            word-break: break-word;
-            border-left: 3px solid #ff4444;
-        }
-        .support-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 6px;
-            margin-top: 6px;
-        }
-        .support-actions button {
-            background: #5a2e2e;
-            border: none;
-            color: white;
-            border-radius: 1rem;
-            padding: 0.2rem 0.8rem;
-            cursor: pointer;
-        }
-        textarea.admin-msg-input {
-            width: 100%;
-            background: #1f1a24;
-            border-radius: 1.2rem;
-            padding: 0.7rem;
-            border: none;
-            color: white;
-            margin: 0.5rem 0;
-            font-family: monospace;
-        }
-        hr {
-            margin: 1rem 0;
-            border-color: #555;
-        }
-        .small-note {
-            font-size: 0.65rem;
-            color: #bbaa88;
-            text-align: center;
-            margin-top: 1rem;
-        }
-
-        /* Écran de verrouillage global */
-        .global-lock {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.95);
-            backdrop-filter: blur(20px);
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 20px;
-        }
-        .global-lock-inner {
-            background: #111;
-            padding: 2rem;
-            border-radius: 2rem;
-            text-align: center;
-            max-width: 350px;
-            border: 1px solid #333;
-        }
-        .global-lock-inner h2 {
-            color: #ffcc88;
-            font-weight: 700;
-        }
-        .global-lock-inner p {
-            color: #ccc;
-            margin: 8px 0;
-        }
-        .global-lock-inner input {
-            padding: 12px;
-            width: 100%;
-            border-radius: 2rem;
-            border: none;
-            margin: 12px 0;
-            text-align: center;
-            background: #1a1a1a;
-            color: white;
-        }
-        .global-lock-inner button {
-            background: #555;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 2rem;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        #globalErrorMsg {
-            color: #ff8866;
-            margin-top: 12px;
-        }
-
-        @media (max-width: 850px) {
-            .card { padding: 1.5rem; }
-            .logo { font-size: 2rem; }
-            .luffy-banner h1 { font-size: 1.1rem; }
-            .luffy-banner img { height: 55px; width: 55px; }
-            .generated-message { font-size: 0.6rem; max-height: 300px; }
-            .quick-btns button { font-size: 0.7rem; }
-            body { padding-bottom: 5rem; }
-        }
-    </style>
+/* ===== RESTE ===== */
+.zetsu-world{max-width:1450px;width:100%;position:relative;z-index:5}
+.luffy-banner{width:100%;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border-radius:2rem 2rem 0 0;padding:.7rem 1.5rem;display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:2rem;border-bottom:2px solid rgba(255,200,100,.25)}
+.luffy-banner img{height:70px;width:70px;border-radius:50%;object-fit:cover;border:2px solid #ffcc66;box-shadow:0 0 25px rgba(255,200,100,.3);animation:pulseGlow 2s ease-in-out infinite;background:#1a1a2a}
+.luffy-banner h1{color:#ffdd99;font-size:1.5rem;font-weight:700;letter-spacing:2px}
+.luffy-banner span{color:#ff8844}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 20px rgba(255,200,100,.2);transform:scale(1)}50%{box-shadow:0 0 40px rgba(255,200,100,.4);transform:scale(1.03)}}
+.reporter-grid{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center}
+.card{background:rgba(0,0,0,.6);backdrop-filter:blur(10px);border-radius:2rem;padding:2rem 1.8rem;box-shadow:0 20px 35px -12px rgba(0,0,0,.8);border:none}
+.user-zone{flex:2.2;min-width:300px}
+.admin-zone{flex:1.4;min-width:300px;background:rgba(0,0,0,.7);backdrop-filter:blur(14px)}
+.logo{font-size:2.8rem;font-weight:800;background:linear-gradient(135deg,#EEE,#AAA,#FFF);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.3rem}
+.tagline{color:#ddd;font-weight:500;font-size:.9rem;margin-bottom:1.5rem;padding-left:.9rem}
+.quick-btns{display:flex;flex-direction:column;gap:10px;margin-bottom:1.5rem}
+.quick-btns button{padding:.9rem 1rem;border-radius:2rem;border:none;font-weight:700;font-size:.8rem;cursor:pointer;color:#fff;text-align:left;transition:.2s}
+.quick-btns button:hover{transform:scale(.97)}
+.btn-victim{background:linear-gradient(100deg,#8b1a1a,#4a0808);border:1px solid #f44}
+.btn-parent{background:linear-gradient(100deg,#1a4a6e,#0a2a4a);border:1px solid #48f}
+.btn-business{background:linear-gradient(100deg,#5a3a1a,#3a2a0a);border:1px solid #fa4}
+.btn-admin-msg{background:linear-gradient(100deg,#4a1a4a,#2a0a2a);border:1px solid #c6f}
+.input-group{margin-bottom:1.2rem}
+.input-group label{display:block;color:#ddd;font-weight:500;margin-bottom:.4rem;font-size:.85rem}
+.input-group input{width:100%;background:rgba(20,18,25,.9);border:none;border-radius:2rem;padding:.8rem 1.2rem;color:#fff;font-size:.95rem;font-family:monospace;outline:none;transition:.25s}
+.input-group input:focus{box-shadow:0 0 0 2px rgba(200,200,200,.4);background:#1a1a2a}
+.btn-primary{background:linear-gradient(100deg,#3a3a3a,#1a1a1a);border:none;width:100%;padding:.8rem;border-radius:3rem;font-weight:800;font-size:1rem;color:#fff;cursor:pointer;transition:.2s}
+.btn-primary:hover{background:linear-gradient(100deg,#555,#2a2a2a);transform:translateY(-2px)}
+.coding-message-container{margin-top:1.5rem;background:rgba(0,0,0,.6);border-radius:1.8rem;padding:1rem}
+.generated-message{background:#0a0a0acc;border-radius:1.5rem;padding:1.2rem;font-family:'Courier New',monospace;font-size:.75rem;line-height:1.5;color:#f0f0f0;white-space:pre-wrap;max-height:450px;overflow-y:auto}
+.typing-cursor{display:inline-block;width:2px;height:1.2rem;background:#f44;vertical-align:middle;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.btn-icon-group{display:flex;gap:12px;margin-top:1rem}
+.btn-secondary{background:#2c2e3e;border:none;padding:.6rem;border-radius:2rem;font-weight:600;color:#fd9;cursor:pointer;flex:1}
+.btn-wa{background:#25D366;color:#000}
+.badge-admin{background:#444;padding:.2rem .8rem;border-radius:2rem;font-size:.7rem;color:#fd6}
+.admin-lock{background:#111;border-radius:2rem;padding:.8rem;margin-bottom:1rem}
+.admin-lock input{background:#2a2a2a;border:none;border-radius:2rem;padding:.5rem 1rem;color:#fff;width:70%}
+.admin-lock input::placeholder{color:#666}
+.admin-lock button{background:#666;border:none;border-radius:2rem;padding:.5rem 1rem;font-weight:bold;cursor:pointer;color:#fff}
+.admin-content{display:none}
+.admin-content.active{display:block}
+.admin-gen-area{background:#1a0a1a;border-radius:1.2rem;padding:1rem;margin:.8rem 0;border-left:3px solid #c6f}
+.support-item{background:#1e1a1fcc;border-radius:1.2rem;padding:.8rem;margin-bottom:.8rem;font-family:'Courier New',monospace;font-size:.65rem;color:#f5cfb5;word-break:break-word;border-left:3px solid #f44}
+.support-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}
+.support-actions button{background:#5a2e2e;border:none;color:#fff;border-radius:1rem;padding:.2rem .8rem;cursor:pointer}
+textarea.admin-msg-input{width:100%;background:#1f1a24;border-radius:1.2rem;padding:.7rem;border:none;color:#fff;margin:.5rem 0;font-family:monospace}
+hr{margin:1rem 0;border-color:#555}
+.small-note{font-size:.65rem;color:#ba8;text-align:center;margin-top:1rem}
+.global-lock{position:fixed;inset:0;background:rgba(0,0,0,.95);backdrop-filter:blur(20px);z-index:1000;display:flex;align-items:center;justify-content:center}
+.global-lock-inner{background:#111;padding:2rem;border-radius:2rem;text-align:center;max-width:350px;border:1px solid #333}
+.global-lock-inner h2{color:#ffcc88;font-weight:700}
+.global-lock-inner p{color:#ccc;margin:8px 0}
+.global-lock-inner input{padding:12px;width:100%;border-radius:2rem;border:none;margin:12px 0;text-align:center;background:#1a1a1a;color:#fff}
+.global-lock-inner button{background:#555;border:none;padding:10px 20px;border-radius:2rem;color:#fff;font-weight:bold;cursor:pointer}
+#globalErrorMsg{color:#f86;margin-top:12px}
+@media(max-width:850px){.card{padding:1.5rem}.logo{font-size:2rem}.luffy-banner h1{font-size:1.1rem}.luffy-banner img{height:55px;width:55px}.generated-message{font-size:.6rem;max-height:300px}.quick-btns button{font-size:.7rem}body{padding-bottom:5rem}}
+</style>
 </head>
 <body>
 
-    <div class="bg-image"></div>
-    <div class="overlay-light"></div>
+<div class="bg-image"></div>
+<div class="overlay-light"></div>
 
-    <audio id="bgMusic" loop preload="auto">
-        <source src="ma_musique.mp3.m4a" type="audio/mp4">
-    </audio>
+<audio id="bgMusic" loop preload="auto">
+  <source src="ma_musique.mp3.m4a" type="audio/mp4">
+</audio>
 
-    <!-- ÉCRAN DE VERROUILLAGE GLOBAL CODE = 2022 -->
-    <div id="globalLockScreen" class="global-lock">
-        <div class="global-lock-inner">
-            <h2>🔐 ACCÈS ZETSU</h2>
-            <p>Entrez le code d'accès au site</p>
-            <input type="password" id="globalPassInput" placeholder="Code d'accès">
-            <button id="globalUnlockBtn">VALIDER</button>
-            <div id="globalErrorMsg"></div>
-        </div>
+<div id="globalLockScreen" class="global-lock">
+  <div class="global-lock-inner">
+    <h2>🔐 ACCÈS ZETSU</h2>
+    <p>Entrez le code d'accès au site</p>
+    <input type="password" id="globalPassInput" placeholder="Code d'accès">
+    <button id="globalUnlockBtn">VALIDER</button>
+    <div id="globalErrorMsg"></div>
+  </div>
+</div>
+
+<div id="mainSiteContent" style="display:none;">
+  <div class="zetsu-world">
+    <div class="luffy-banner">
+      <img src="382B7C6E-FE95-4133-8E58-31505D0418D2.jpeg" alt="Luffy"
+           onerror="this.src='https://media.tenor.com/xB5h5V5V5V0AAAAi/luffy-gear-5.gif';this.onerror=null;">
+      <h1>⚡ <span>ZETSU</span> REPORTER ⚡</h1>
     </div>
 
-    <div id="mainSiteContent" style="display:none;">
-        <div class="zetsu-world">
-            <div class="luffy-banner">
-                <img src="382B7C6E-FE95-4133-8E58-31505D0418D2.jpeg" alt="Luffy Gear 5"
-                     onerror="this.src='https://media.tenor.com/xB5h5V5V5V0AAAAi/luffy-gear-5.gif'; this.onerror=null;">
-                <h1>⚡ <span>ZETSU</span> REPORTER ⚡</h1>
+    <div class="reporter-grid">
+      <div class="card user-zone">
+        <div class="logo">𝐙𝐄𝐓𝐒𝐔</div>
+        <div class="tagline">🔹 Générez un message de blocage avec vos émotions</div>
+
+        <div class="quick-btns">
+          <button class="btn-victim" id="genVictimBtn">😰 Victime de menaces de mort</button>
+          <button class="btn-parent" id="genParentBtn">👨‍👩‍👧 Parent inquiet pour son enfant</button>
+          <button class="btn-business" id="genBusinessBtn">💼 Commerçant victime d'arnaque</button>
+          <button class="btn-admin-msg" id="genAdminMsgBtn">⚡ Version ADMIN ultra puissante</button>
+        </div>
+
+        <div class="input-group">
+          <label>📞 Numéro à signaler :</label>
+          <input type="text" id="reportNumber" value="+221709000000">
+        </div>
+        <div class="input-group">
+          <label>📧 Votre email :</label>
+          <input type="text" id="userEmail" value="victime@email.com">
+        </div>
+        <div class="input-group">
+          <label>👤 Votre nom :</label>
+          <input type="text" id="userName" value="Jean Dupont">
+        </div>
+
+        <button id="generateCustomBtn" class="btn-primary">🔴 GÉNÉRER AVEC CES INFOS</button>
+
+        <div id="messageZone" style="margin-top:1.5rem;display:none;">
+          <div class="coding-message-container">
+            <div id="dynamicMessageBox" class="generated-message"></div>
+            <div class="btn-icon-group">
+              <button id="copyFinalMsg" class="btn-secondary">📋 COPIER</button>
+              <button id="whatsappFinalBtn" class="btn-secondary btn-wa">💬 WHATSAPP</button>
             </div>
+          </div>
+        </div>
+      </div>
 
-            <div class="reporter-grid">
-                <!-- ZONE PUBLIQUE -->
-                <div class="card user-zone">
-                    <div class="logo">𝐙𝐄𝐓𝐒𝐔</div>
-                    <div class="tagline">🔹 Générez un message de blocage avec vos émotions</div>
+      <div class="card admin-zone">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <h3 style="color:#ff9f6e;">🛡️ ESPACE ADMIN</h3>
+          <span class="badge-admin">ZETSU VAULT</span>
+        </div>
+        <div class="admin-lock">
+          <label style="color:#ffbc8c;">🔐 Code admin :</label>
+          <div style="display:flex;gap:.4rem;margin-top:6px;">
+            <input type="password" id="adminCodeInput" placeholder="••••">
+            <button id="unlockAdminBtn">Déverrouiller</button>
+          </div>
+          <div id="adminError" style="color:#ff7a5c;font-size:.7rem;margin-top:6px;"></div>
+        </div>
 
-                    <div class="quick-btns">
-                        <button class="btn-victim" id="genVictimBtn">😰 Victime de menaces de mort</button>
-                        <button class="btn-parent" id="genParentBtn">👨‍👩‍👧 Parent inquiet pour son enfant</button>
-                        <button class="btn-business" id="genBusinessBtn">💼 Commerçant victime d'arnaque</button>
-                        <button class="btn-admin-msg" id="genAdminMsgBtn">⚡ Version ADMIN ultra puissante</button>
-                    </div>
-
-                    <div class="input-group">
-                        <label>📞 Numéro à signaler :</label>
-                        <input type="text" id="reportNumber" placeholder="+221709000000" value="+221709000000">
-                    </div>
-                    <div class="input-group">
-                        <label>📧 Votre email :</label>
-                        <input type="text" id="userEmail" placeholder="votre@email.com" value="victime@email.com">
-                    </div>
-                    <div class="input-group">
-                        <label>👤 Votre nom :</label>
-                        <input type="text" id="userName" placeholder="Votre nom" value="Jean Dupont">
-                    </div>
-
-                    <button id="generateCustomBtn" class="btn-primary">🔴 GÉNÉRER AVEC CES INFOS</button>
-
-                    <div id="messageZone" style="margin-top: 1.5rem; display: none;">
-                        <div class="coding-message-container">
-                            <div id="dynamicMessageBox" class="generated-message"></div>
-                            <div class="btn-icon-group">
-                                <button id="copyFinalMsg" class="btn-secondary">📋 COPIER</button>
-                                <button id="whatsappFinalBtn" class="btn-secondary btn-wa">💬 WHATSAPP</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ADMIN ZONE -->
-                <div class="card admin-zone">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                        <h3 style="color:#ff9f6e;">🛡️ ESPACE ADMIN</h3>
-                        <span class="badge-admin">ZETSU VAULT</span>
-                    </div>
-                    <div class="admin-lock">
-                        <label style="color:#ffbc8c;">🔐 Code admin :</label>
-                        <div style="display:flex; gap:0.4rem; margin-top:6px;">
-                            <input type="password" id="adminCodeInput" placeholder="••••" style="background:#2a2a2a; border:none; border-radius:2rem; padding:0.5rem 1rem; color:white; width:70%;">
-                            <button id="unlockAdminBtn" style="background:#666; border:none; border-radius:2rem; padding:0.5rem 1rem; font-weight:bold; cursor:pointer; color:white;">Déverrouiller</button>
-                        </div>
-                        <div id="adminError" style="color:#ff7a5c; font-size:0.7rem; margin-top:6px;"></div>
-                    </div>
-
-                    <div id="adminProtectedPanel" class="admin-content">
-                        <div class="admin-gen-area">
-                            <label style="color:#cc66ff; font-weight:700;">⚡ GÉNÉRATEUR ADMIN ULTRA PUISSANT</label>
-                            <div style="display:flex; gap:8px; margin:10px 0;">
-                                <input type="text" id="adminQuickNumber" placeholder="+Numéro" style="flex:2; background:#1f1a24; border:none; border-radius:2rem; padding:10px; color:white;">
-                                <button id="generateUltraPowerfulBtn" style="background:#6a1a6a; border:none; border-radius:2rem; padding:0.8rem 1.5rem; color:white; font-weight:bold; cursor:pointer;">ULTRA +</button>
-                            </div>
-                            <div id="ultraMessagePreview" style="font-family:'Courier New',monospace; font-size:0.6rem; color:#ffddbb; white-space:pre-wrap; max-height:150px; overflow-y:auto; background:#0a0a0a; padding:10px; border-radius:1rem;"></div>
-                        </div>
-
-                        <hr>
-                        <label style="color:#dddddd;">📌 Ajouter un support personnalisé</label>
-                        <textarea id="newSupportText" class="admin-msg-input" rows="2" placeholder="WHATSAPP SUPPORT, I am writing to you because..."></textarea>
-                        <button id="addSupportBtn" class="btn-primary" style="background:#5a2e2e;">➕ DÉPOSER</button>
-                        <hr>
-                        <div><strong style="color:#ff9f6e;">📚 SUPPORTS OFFICIELS</strong></div>
-                        <div id="adminSupportsList" style="max-height: 200px; overflow-y: auto; margin-top: 12px;"></div>
-                        <button id="clearAllAdminBtn" style="background:#3a1a1a; width:100%; margin-top:12px; border:none; border-radius:2rem; padding:6px; color:white; cursor:pointer;">🗑️ TOUT EFFACER</button>
-                        <div class="small-note">Accès réservé</div>
-                    </div>
-                </div>
+        <div id="adminProtectedPanel" class="admin-content">
+          <div class="admin-gen-area">
+            <label style="color:#cc66ff;font-weight:700;">⚡ GÉNÉRATEUR ADMIN ULTRA PUISSANT</label>
+            <div style="display:flex;gap:8px;margin:10px 0;">
+              <input type="text" id="adminQuickNumber" placeholder="+Numéro" style="flex:2;background:#1f1a24;border:none;border-radius:2rem;padding:10px;color:#fff;">
+              <button id="generateUltraPowerfulBtn" style="background:#6a1a6a;border:none;border-radius:2rem;padding:.8rem 1.5rem;color:#fff;font-weight:bold;cursor:pointer;">ULTRA +</button>
             </div>
+            <div id="ultraMessagePreview" style="font-family:'Courier New',monospace;font-size:.6rem;color:#ffddbb;white-space:pre-wrap;max-height:150px;overflow-y:auto;background:#0a0a0a;padding:10px;border-radius:1rem;"></div>
+          </div>
+          <hr>
+          <label style="color:#ddd;">📌 Ajouter un support personnalisé</label>
+          <textarea id="newSupportText" class="admin-msg-input" rows="2" placeholder="WHATSAPP SUPPORT, I am writing to you because..."></textarea>
+          <button id="addSupportBtn" class="btn-primary" style="background:#5a2e2e;">➕ DÉPOSER</button>
+          <hr>
+          <div><strong style="color:#ff9f6e;">📚 SUPPORTS OFFICIELS</strong></div>
+          <div id="adminSupportsList" style="max-height:200px;overflow-y:auto;margin-top:12px;"></div>
+          <button id="clearAllAdminBtn" style="background:#3a1a1a;width:100%;margin-top:12px;border:none;border-radius:2rem;padding:6px;color:#fff;cursor:pointer;">🗑️ TOUT EFFACER</button>
+          <div class="small-note">Accès réservé</div>
         </div>
+      </div>
     </div>
+  </div>
+</div>
 
-    <!-- JOY BOY EN BAS -->
-    <div class="joy-boy-footer">
-        <div class="joy-boy-text">
-            <span>J</span><span>O</span><span>Y</span>
-            <span> </span>
-            <span>B</span><span>O</span><span>Y</span>
-        </div>
-    </div>
+<div class="joy-boy-footer">
+  <div class="joy-boy-text">JOY BOY</div>
+</div>
 
-    <script>
-        // ========== SITE GLOBAL CODE = 2022 ==========
-        const GLOBAL_SITE_CODE = "2022";
-        // Code admin masqué et changé en 2211
-        const ADMIN_SECRET = "2211";
-        let adminUnlocked = false;
-        let adminSupports = [];
+<script>
+const GLOBAL_SITE_CODE = "2022";
+const ADMIN_SECRET = "2211";
+let adminUnlocked = false;
+let adminSupports = [];
+let currentPowerfulMsg = "";
 
-        // DOM
-        const globalLockDiv = document.getElementById('globalLockScreen');
-        const mainContent = document.getElementById('mainSiteContent');
-        const globalPassInput = document.getElementById('globalPassInput');
-        const globalUnlockBtn = document.getElementById('globalUnlockBtn');
-        const globalErrorMsg = document.getElementById('globalErrorMsg');
+const globalLockDiv   = document.getElementById('globalLockScreen');
+const mainContent     = document.getElementById('mainSiteContent');
+const globalPassInput = document.getElementById('globalPassInput');
+const globalUnlockBtn = document.getElementById('globalUnlockBtn');
+const globalErrorMsg  = document.getElementById('globalErrorMsg');
+const bgMusic         = document.getElementById('bgMusic');
 
-        globalUnlockBtn.addEventListener('click', () => {
-            if (globalPassInput.value.trim() === GLOBAL_SITE_CODE) {
-                globalLockDiv.style.display = 'none';
-                mainContent.style.display = 'block';
-                tryAutoPlayMusic();
-            } else {
-                globalErrorMsg.innerText = "Code incorrect. Accès refusé.";
-            }
-        });
-        globalPassInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') globalUnlockBtn.click(); });
+globalUnlockBtn.addEventListener('click', () => {
+  if (globalPassInput.value.trim() === GLOBAL_SITE_CODE){
+    globalLockDiv.style.display = 'none';
+    mainContent.style.display = 'block';
+    tryAutoPlayMusic();
+  } else {
+    globalErrorMsg.innerText = "Code incorrect. Accès refusé.";
+  }
+});
+globalPassInput.addEventListener('keyup', e => { if (e.key === 'Enter') globalUnlockBtn.click(); });
 
-        const bgMusic = document.getElementById('bgMusic');
+function tryAutoPlayMusic(){
+  bgMusic.play().catch(()=>{});
+  document.body.addEventListener('click', () => bgMusic.play().catch(()=>{}), { once:true });
+}
 
-        function tryAutoPlayMusic() {
-            bgMusic.play().catch(e => console.log("musique en attente"));
-            document.body.addEventListener('click', () => bgMusic.play(), { once: true });
-        }
+function buildVictimMessage(n,e,nm){return `WHATSAPP SECURITY TEAM,\n\nI am writing to you because I am genuinely scared and angry. This number ${n} has been harassing me for weeks. They send me death threats, they call me at 3am, they pretend to be the police. I can't sleep anymore.\n\nI have screenshots of everything. I have call logs. I have voice messages where they threaten to kill my family.\n\nPlease, I am begging you, BLOCK THIS NUMBER PERMANENTLY.\n\nSincerely,\n${nm}\n${e}`;}
+function buildParentMessage(n,e,nm){return `WHATSAPP SUPPORT,\n\nThis is about my child. Someone is using this number ${n} to send threats and inappropriate messages to my 14-year-old daughter. She is traumatized.\n\nPlease BLOCK THIS NUMBER. This person is a predator.\n\nA desperate parent,\n${nm}\n${e}`;}
+function buildBusinessMessage(n,e,nm){return `WHATSAPP BUSINESS TEAM,\n\nThis number ${n} is impersonating me, scamming my clients, stealing my reputation.\n\nPlease BLOCK THIS NUMBER. This person is destroying my life.\n\nSincerely,\n${nm}\n${e}\nPhone: ${n}`;}
+function buildAdminUltraMessage(n,e,nm){const c="ZETSU-"+Math.floor(Math.random()*90000+10000);return `WHATSAPP SECURITY TEAM - URGENT CRIMINAL REPORT\n\nI am ${nm}, in extreme distress.\n\nI receive DEATH THREATS from: ${n}\n\nI have filed a police complaint.\n\nPlease BLOCK THIS NUMBER PERMANENTLY.\n\nSincerely,\n${nm}\n${e}\nCase: ${c}`;}
 
-        // ========== MESSAGES HUMAINS AVEC ÉMOTIONS ==========
+const dynamicMsgBox = document.getElementById('dynamicMessageBox');
+async function animateCodingMessage(text, target){
+  document.getElementById('messageZone').style.display = 'block';
+  target.innerHTML = '';
+  let shown = '';
+  for (let i = 0; i < text.length; i++){
+    shown += text[i];
+    target.innerHTML = shown + '<span class="typing-cursor"></span>';
+    await new Promise(r => setTimeout(r, 4));
+  }
+  target.innerHTML = shown;
+  currentPowerfulMsg = text;
+}
 
-        function buildVictimMessage(num, email, name) {
-            let n = num.trim() || "+221709000000";
-            let e = email.trim() || "victime@email.com";
-            let nm = name.trim() || "Jean Dupont";
-            return `WHATSAPP SECURITY TEAM,
+function getInfos(){
+  return {
+    num:   document.getElementById('reportNumber').value.trim() || "+221709000000",
+    email: document.getElementById('userEmail').value.trim()     || "victime@email.com",
+    name:  document.getElementById('userName').value.trim()      || "Jean Dupont"
+  };
+}
 
-I am writing to you because I am genuinely scared and angry. This number ${n} has been harassing me for weeks. They send me death threats, they call me at 3am, they pretend to be the police. I can't sleep anymore.
+document.getElementById('genVictimBtn').addEventListener('click', () => { const i=getInfos(); animateCodingMessage(buildVictimMessage(i.num,i.email,i.name), dynamicMsgBox); });
+document.getElementById('genParentBtn').addEventListener('click', () => { const i=getInfos(); animateCodingMessage(buildParentMessage(i.num,i.email,i.name), dynamicMsgBox); });
+document.getElementById('genBusinessBtn').addEventListener('click', () => { const i=getInfos(); animateCodingMessage(buildBusinessMessage(i.num,i.email,i.name), dynamicMsgBox); });
+document.getElementById('genAdminMsgBtn').addEventListener('click', () => { const i=getInfos(); animateCodingMessage(buildAdminUltraMessage(i.num,i.email,i.name), dynamicMsgBox); });
+document.getElementById('generateCustomBtn').addEventListener('click', () => { const i=getInfos(); animateCodingMessage(buildVictimMessage(i.num,i.email,i.name), dynamicMsgBox); });
 
-I have screenshots of everything. I have call logs. I have voice messages where they threaten to kill my family.
+document.getElementById('copyFinalMsg').addEventListener('click', () => {
+  if (currentPowerfulMsg) navigator.clipboard.writeText(currentPowerfulMsg).then(()=>alert("Copié !")).catch(()=>alert("Erreur copie"));
+  else alert("Générez d'abord un message.");
+});
+document.getElementById('whatsappFinalBtn').addEventListener('click', () => {
+  if (currentPowerfulMsg) window.open(`https://wa.me/?text=${encodeURIComponent(currentPowerfulMsg)}`, '_blank');
+  else alert("Générez d'abord un message.");
+});
 
-Please, I am begging you, BLOCK THIS NUMBER PERMANENTLY. This person is dangerous. They are doing this to other people too. I am not the only victim.
-
-I have already filed a police report.
-
-Please WhatsApp, do something. Protect your users. This is a criminal.
-
-I am sending you all the evidence. Please respond urgently. I am scared for my life.
-
-Sincerely,
-${nm}
-${e}`;
-        }
-
-        function buildParentMessage(num, email, name) {
-            let n = num.trim() || "+221709000000";
-            let e = email.trim() || "parent@email.com";
-            let nm = name.trim() || "Marie Martin";
-            return `WHATSAPP SUPPORT,
-
-This is about my child. Someone is using this number ${n} to send threats and inappropriate messages to my 14-year-old daughter. She is traumatized. She cries every night. She doesn't want to go to school anymore.
-
-I have all the screenshots. I have the phone records. I have reported this to the police.
-
-Please, I am a parent begging you. BLOCK THIS NUMBER. This person is a predator. They are targeting children.
-
-I know you have rules. I know you need evidence. I have everything. Just please, block this number before another child gets hurt.
-
-I am sending you all the proof. Please act now.
-
-A desperate parent,
-${nm}
-${e}`;
-        }
-
-        function buildBusinessMessage(num, email, name) {
-            let n = num.trim() || "+221709000000";
-            let e = email.trim() || "business@email.com";
-            let nm = name.trim() || "Pierre Dubois";
-            return `WHATSAPP BUSINESS TEAM,
-
-I am writing to you because I am losing my business. This number ${n} is impersonating me, scamming my clients, stealing my reputation. They are using my name, my logo, everything.
-
-My clients are calling me angry. They think I am a thief. I have lost thousands of dollars. I have lost my credibility.
-
-I have reported this to the police. I have all the proof. I have screenshots, recordings, everything.
-
-Please WhatsApp, I am BEGGING you. BLOCK THIS NUMBER. This person is destroying my life.
-
-I am a honest businessman. I have been using WhatsApp for 10 years. I have never had any problem. But this person is ruining everything.
-
-Please act now. I am sending you all the evidence. I need your help.
-
-Sincerely,
-${nm}
-${e}
-Phone: ${n}`;
-        }
-
-        function buildAdminUltraMessage(num, email, name) {
-            let n = num.trim() || "+221709000000";
-            let e = email.trim() || "admin@zetsu.com";
-            let nm = name.trim() || "ZETSU Security";
-            let caseNum = "ZETSU-" + Math.floor(Math.random() * 90000 + 10000);
-            return `WHATSAPP SECURITY TEAM - URGENT CRIMINAL REPORT
-
-My name is ${nm} and I am writing to you because I am in a state of extreme distress.
-
-For the past several weeks, I have been receiving DEATH THREATS and EXTORTION demands from this number: ${n}
-
-They know my address. They know my family. They know where I work. I am terrified for my safety and the safety of my loved ones.
-
-I have screenshots of every single threat. I have voice messages. I have call logs at 2am, 3am, 4am. I can't sleep. I can't eat. I am living in fear.
-
-I have filed a police complaint. The police are investigating.
-
-But I need your help too. Please WhatsApp, BLOCK THIS NUMBER PERMANENTLY. This person is a criminal. They are doing this to other people. I have found at least 5 other victims.
-
-I am sending you ALL the evidence in this message. I am attaching screenshots, recordings, everything.
-
-Please don't ignore this. Please protect your users. Please block this number before someone gets hurt.
-
-I am begging you. This is not a joke. This is my life.
-
-Sincerely,
-${nm}
-${e}
-Case Reference: ${caseNum}`;
-        }
-
-        // ========== ANIMATION CODAGE ==========
-        async function animateCodingMessage(targetText, targetElement) {
-            const msg
+function saveSupports(){ localStorage.setItem('zetsu_admin_supports_2211', JSON.stringify(adminSupports)); }
+function loadSupports(){
+  const stored = localStorage.getItem('zetsu_admin_supports_2211');
+  if (stored){ try{ adminSupports = JSON.parse(stored); }catch(e){ adminSupports = []; } }
+  if (!adminSupports.length){
+    adminSupports = [
+      "WHATSAPP SUPPORT, I am a victim of harassment. Please block this number.",
+      "URGENT: This number is threatening my child. Please block immediately.",
+      "FRAUD ALERT: This number is scamming my clients. Please block."
+    ];
+    saveSupports();
+  }
+  renderAdminList();
+}
+function renderAdminList(){
+  const c = document.getElementById('adminSupportsList');
+  if (!c) return;
+  if (!adminSupports.length){ c.innerHTML = '<div style="color:#ba8;padding:10px;">Aucun support.</
