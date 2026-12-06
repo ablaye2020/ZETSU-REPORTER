@@ -3,115 +3,473 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>ZETSU REPORTER</title>
+<title>ZETSU REPORTER ⚡ Noël Edition</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Poppins','Segoe UI',system-ui,sans-serif;min-height:100vh;background:#000;position:relative;display:flex;align-items:center;justify-content:center;padding:1.5rem;padding-bottom:4rem;overflow-x:hidden}
+html,body{height:100%}
+body{
+  font-family:'Poppins','Segoe UI',system-ui,sans-serif;
+  min-height:100vh;background:#000;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  padding:1.5rem;padding-bottom:5rem;overflow-x:hidden;color:#fff;
+}
 
-/* ===== FOND DE SECOURS ANIMÉ (toujours visible derrière) ===== */
-body::before{content:'';position:fixed;inset:0;z-index:-3;
-background:
-  radial-gradient(circle at 20% 30%, #ff6600 0%, transparent 40%),
-  radial-gradient(circle at 80% 70%, #ff0066 0%, transparent 40%),
-  radial-gradient(circle at 50% 50%, #6600ff 0%, transparent 50%),
-  radial-gradient(circle at 10% 90%, #00ccff 0%, transparent 40%),
-  #050510;
-background-size:200% 200%;
-animation:bgFallback 12s ease infinite;}
+/* ================= FOND ANIMÉ SPECTACULAIRE ================= */
+body::before{
+  content:'';position:fixed;inset:0;z-index:-4;
+  background:
+    radial-gradient(circle at 20% 30%, #ff6600 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, #ff0066 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, #6600ff 0%, transparent 50%),
+    radial-gradient(circle at 10% 90%, #00ccff 0%, transparent 40%),
+    #050510;
+  background-size:200% 200%;
+  animation:bgFallback 14s ease infinite;
+}
 @keyframes bgFallback{
   0%,100%{background-position:0% 0%,100% 100%,50% 50%,0% 100%}
   50%{background-position:100% 50%,0% 30%,30% 70%,100% 0%}
 }
 
-/* ===== IMAGE DE FOND ANIMÉE ===== */
-.bg-image{position:fixed;inset:0;
-background:url('382B7C6E-FE95-4133-8E58-31505D0418D2.jpeg') no-repeat center 20%/cover;
-background-color:transparent;
-z-index:-2;filter:brightness(.95) contrast(1.05);
-animation:bgZoomPulse 6s ease-in-out infinite,bgShift 12s ease-in-out infinite;
-will-change:transform,filter;}
+.bg-image{
+  position:fixed;inset:0;
+  background:url('382B7C6E-FE95-4133-8E58-31505D0418D2.jpeg') no-repeat center 20%/cover;
+  z-index:-2;filter:brightness(.9) contrast(1.1);
+  animation:bgZoomPulse 7s ease-in-out infinite,bgShift 14s ease-in-out infinite;
+  will-change:transform,filter;
+}
 @keyframes bgZoomPulse{
-  0%,100%{transform:scale(1);filter:brightness(.95) contrast(1.05) saturate(1)}
-  25%{transform:scale(1.08) rotate(1deg);filter:brightness(1.05) contrast(1.15) saturate(1.3)}
-  50%{transform:scale(1.03) rotate(-1deg);filter:brightness(1) contrast(1.2) saturate(1.2)}
-  75%{transform:scale(1.1) rotate(1.5deg);filter:brightness(1.1) contrast(1.1) saturate(1.4)}
+  0%,100%{transform:scale(1);filter:brightness(.9) contrast(1.1) saturate(1)}
+  25%{transform:scale(1.1) rotate(1deg);filter:brightness(1.05) contrast(1.2) saturate(1.4)}
+  50%{transform:scale(1.04) rotate(-1deg);filter:brightness(1) contrast(1.25) saturate(1.3)}
+  75%{transform:scale(1.12) rotate(1.5deg);filter:brightness(1.1) contrast(1.15) saturate(1.5)}
 }
 @keyframes bgShift{0%,100%{background-position:center 20%}33%{background-position:52% 18%}66%{background-position:48% 22%}}
-.bg-image::after{content:'';position:absolute;inset:0;
-background:radial-gradient(circle at 30% 40%,rgba(255,200,100,.08) 0,transparent 50%),
-radial-gradient(circle at 70% 60%,rgba(255,100,100,.08) 0,transparent 50%),
-radial-gradient(circle at 50% 80%,rgba(100,150,255,.06) 0,transparent 50%);
-animation:bgLights 5s ease-in-out infinite alternate;pointer-events:none;}
-@keyframes bgLights{0%{opacity:.3;transform:scale(1)}100%{opacity:.9;transform:scale(1.15)}}
 
-.overlay-light{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:-1;animation:overlayPulse 4s ease-in-out infinite}
-@keyframes overlayPulse{0%,100%{background:rgba(0,0,0,.35)}50%{background:rgba(0,0,0,.25)}}
+.overlay-light{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:-1;animation:overlayPulse 5s ease-in-out infinite}
+@keyframes overlayPulse{0%,100%{background:rgba(0,0,0,.4)}50%{background:rgba(0,0,0,.25)}}
 
-/* ===== JOY BOY ===== */
-.joy-boy-footer{position:fixed;bottom:0;left:0;width:100%;text-align:center;z-index:20;padding:.8rem 1rem;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.85) 0,rgba(0,0,0,.4) 60%,transparent 100%)}
-.joy-boy-text{font-family:'Impact','Arial Black',sans-serif;font-size:clamp(2rem,8vw,5rem);font-weight:900;letter-spacing:.15em;text-transform:uppercase;background:linear-gradient(90deg,#ffcc00,#ff6600,#ff0066,#ffcc00,#ff6600);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;animation:joyBoyRainbow 2.5s linear infinite,joyBoyPulse 1.8s ease-in-out infinite;text-shadow:0 0 20px rgba(255,150,50,.4)}
+/* ================= ÉCRAN D'ACCUEIL NOËL ================= */
+.global-lock{
+  position:fixed;inset:0;z-index:1000;
+  background:radial-gradient(circle at 50% 40%,#0a1530 0%,#000 70%);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+
+/* Neige animée */
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow span{
+  position:absolute;top:-10vh;color:#fff;
+  font-size:1.2rem;opacity:.9;
+  animation:fall linear infinite;
+  text-shadow:0 0 6px #fff;
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh) translateX(0) rotate(0)}
+  100%{transform:translateY(110vh) translateX(30px) rotate(360deg)}
+}
+.snow span:nth-child(odd){font-size:1.8rem;opacity:.7}
+.snow span:nth-child(3n){font-size:.9rem;opacity:1}
+
+/* Étoiles scintillantes */
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars::before,.stars::after{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),
+    radial-gradient(2px 2px at 80% 20%,#fff,transparent),
+    radial-gradient(1px 1px at 50% 60%,#fff,transparent),
+    radial-gradient(2px 2px at 30% 80%,#ffe,transparent),
+    radial-gradient(1px 1px at 70% 90%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 90% 50%,#fff,transparent);
+  animation:twinkle 3s ease-in-out infinite alternate;
+}
+.stars::after{animation-delay:1.5s;transform:scale(1.2)}
+@keyframes twinkle{0%{opacity:.3}100%{opacity:1}}
+
+/* Guirlandes lumineuses en haut */
+.garland{
+  position:absolute;top:0;left:0;right:0;height:50px;
+  display:flex;justify-content:space-around;align-items:flex-start;
+  padding-top:5px;pointer-events:none;
+}
+.garland i{
+  display:block;width:14px;height:14px;border-radius:50%;
+  animation:bulb 1.5s ease-in-out infinite alternate;
+  box-shadow:0 0 12px currentColor,0 0 24px currentColor;
+}
+.garland i:nth-child(1){color:#ff2244;background:#ff2244;animation-delay:0s}
+.garland i:nth-child(2){color:#22ff66;background:#22ff66;animation-delay:.2s}
+.garland i:nth-child(3){color:#ffdd00;background:#ffdd00;animation-delay:.4s}
+.garland i:nth-child(4){color:#2277ff;background:#2277ff;animation-delay:.6s}
+.garland i:nth-child(5){color:#ff22cc;background:#ff22cc;animation-delay:.8s}
+.garland i:nth-child(6){color:#ff2244;background:#ff2244;animation-delay:1s}
+.garland i:nth-child(7){color:#22ff66;background:#22ff66;animation-delay:.3s}
+.garland i:nth-child(8){color:#ffdd00;background:#ffdd00;animation-delay:.5s}
+.garland i:nth-child(9){color:#2277ff;background:#2277ff;animation-delay:.7s}
+.garland i:nth-child(10){color:#ff22cc;background:#ff22cc;animation-delay:.9s}
+@keyframes bulb{0%{opacity:.3;transform:scale(.85)}100%{opacity:1;transform:scale(1.15)}}
+
+/* Sapins décoratifs */
+.tree{
+  position:absolute;bottom:0;font-size:4rem;
+  animation:sway 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 12px rgba(50,255,100,.6));
+}
+.tree.left{left:4%}
+.tree.right{right:4%;animation-delay:1s}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+/* Carte de connexion Noël */
+.xmas-card{
+  position:relative;z-index:5;
+  background:linear-gradient(160deg,rgba(15,25,50,.92),rgba(5,10,25,.95));
+  border:2px solid rgba(255,255,255,.15);
+  border-radius:2.5rem;
+  padding:3rem 2.5rem;
+  text-align:center;
+  max-width:420px;width:100%;
+  box-shadow:
+    0 0 40px rgba(0,200,255,.25),
+    0 0 80px rgba(255,0,100,.15),
+    inset 0 0 40px rgba(255,255,255,.03);
+  animation:cardEntrance 1s ease-out,cardFloat 4s ease-in-out infinite 1s;
+  backdrop-filter:blur(10px);
+}
+@keyframes cardEntrance{
+  0%{opacity:0;transform:translateY(40px) scale(.9)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes cardFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+/* Boule de Noël au-dessus de la carte */
+.ornament{
+  position:absolute;top:-30px;left:50%;
+  transform:translateX(-50%);
+  width:60px;height:60px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#ff6677,#aa0022);
+  box-shadow:0 0 20px rgba(255,50,80,.7),inset -8px -8px 20px rgba(0,0,0,.5);
+  animation:ornamentSwing 3s ease-in-out infinite;
+}
+.ornament::before{
+  content:'';position:absolute;top:-12px;left:50%;
+  transform:translateX(-50%);
+  width:20px;height:14px;
+  border:3px solid #ffdd66;border-radius:6px;
+  background:transparent;
+}
+@keyframes ornamentSwing{
+  0%,100%{transform:translateX(-50%) rotate(-8deg)}
+  50%{transform:translateX(-50%) rotate(8deg)}
+}
+
+.xmas-card h2{
+  font-size:2rem;font-weight:900;letter-spacing:.1em;
+  background:linear-gradient(90deg,#ff2244,#22ff66,#ffdd00,#2277ff,#ff22cc,#ff2244);
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:rainbowText 4s linear infinite;
+  margin-bottom:.5rem;
+  text-shadow:0 0 30px rgba(255,255,255,.1);
+}
+@keyframes rainbowText{0%{background-position:0 50%}100%{background-position:300% 50%}}
+
+.xmas-card .subtitle{
+  color:#cce;font-size:.95rem;margin-bottom:1.8rem;
+  font-weight:500;letter-spacing:.05em;
+}
+
+.xmas-card .santa{
+  font-size:2.5rem;margin-bottom:.5rem;
+  animation:santaHop 2s ease-in-out infinite;
+}
+@keyframes santaHop{
+  0%,100%{transform:translateY(0) rotate(-5deg)}
+  50%{transform:translateY(-10px) rotate(5deg)}
+}
+
+.xmas-card input{
+  width:100%;padding:1rem 1.4rem;
+  border-radius:3rem;border:2px solid rgba(255,255,255,.2);
+  background:rgba(0,0,0,.6);color:#fff;
+  font-size:1.1rem;text-align:center;letter-spacing:.3em;
+  margin:1rem 0;outline:none;font-family:monospace;
+  transition:all .3s;
+}
+.xmas-card input:focus{
+  border-color:#ffdd66;
+  box-shadow:0 0 25px rgba(255,220,100,.5),inset 0 0 15px rgba(255,220,100,.1);
+  background:rgba(0,0,0,.8);
+}
+.xmas-card input::placeholder{letter-spacing:.1em;color:#88a}
+
+.xmas-card button{
+  width:100%;padding:1rem;
+  border-radius:3rem;border:none;
+  font-weight:800;font-size:1.05rem;letter-spacing:.15em;
+  color:#fff;cursor:pointer;
+  background:linear-gradient(100deg,#ff2244,#cc0044,#8800aa);
+  background-size:200% 100%;
+  box-shadow:0 8px 30px rgba(255,50,80,.4);
+  transition:all .3s;
+  animation:btnShine 3s ease infinite;
+}
+@keyframes btnShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.xmas-card button:hover{
+  transform:translateY(-3px) scale(1.02);
+  box-shadow:0 12px 40px rgba(255,50,80,.6);
+}
+.xmas-card button:active{transform:scale(.98)}
+
+#globalErrorMsg{
+  color:#ff8888;margin-top:1rem;font-size:.9rem;
+  min-height:1.2em;font-weight:600;
+  animation:shake .4s ease;
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-8px)}
+  75%{transform:translateX(8px)}
+}
+
+/* ================= JOY BOY ================= */
+.joy-boy-footer{
+  position:fixed;bottom:0;left:0;width:100%;
+  text-align:center;z-index:20;padding:.8rem 1rem;
+  pointer-events:none;
+  background:linear-gradient(to top,rgba(0,0,0,.85) 0,rgba(0,0,0,.4) 60%,transparent 100%);
+}
+.joy-boy-text{
+  font-family:'Impact','Arial Black',sans-serif;
+  font-size:clamp(2rem,8vw,5rem);
+  font-weight:900;letter-spacing:.15em;text-transform:uppercase;
+  background:linear-gradient(90deg,#ffcc00,#ff6600,#ff0066,#ffcc00,#ff6600);
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  display:inline-block;
+  animation:joyBoyRainbow 2.5s linear infinite,joyBoyPulse 1.8s ease-in-out infinite;
+  filter:drop-shadow(0 0 20px rgba(255,150,50,.5));
+}
 @keyframes joyBoyRainbow{0%{background-position:0 50%}100%{background-position:300% 50%}}
-@keyframes joyBoyPulse{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.05) rotate(-1deg)}50%{transform:scale(1.02) rotate(1deg)}75%{transform:scale(1.07) rotate(-.5deg)}}
+@keyframes joyBoyPulse{
+  0%,100%{transform:scale(1) rotate(0)}
+  25%{transform:scale(1.05) rotate(-1deg)}
+  50%{transform:scale(1.02) rotate(1deg)}
+  75%{transform:scale(1.07) rotate(-.5deg)}
+}
 
-/* ===== RESTE ===== */
-.zetsu-world{max-width:1450px;width:100%;position:relative;z-index:5}
-.luffy-banner{width:100%;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border-radius:2rem 2rem 0 0;padding:.7rem 1.5rem;display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:2rem;border-bottom:2px solid rgba(255,200,100,.25)}
-.luffy-banner img{height:70px;width:70px;border-radius:50%;object-fit:cover;border:2px solid #ffcc66;box-shadow:0 0 25px rgba(255,200,100,.3);animation:pulseGlow 2s ease-in-out infinite;background:#1a1a2a}
-.luffy-banner h1{color:#ffdd99;font-size:1.5rem;font-weight:700;letter-spacing:2px}
+/* ================= SITE PRINCIPAL ================= */
+#mainSiteContent{width:100%;position:relative;z-index:5}
+.zetsu-world{max-width:1450px;margin:0 auto;width:100%}
+
+.luffy-banner{
+  width:100%;background:rgba(0,0,0,.6);
+  backdrop-filter:blur(10px);
+  border-radius:2rem 2rem 0 0;
+  padding:.8rem 1.5rem;
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  margin-bottom:2rem;
+  border-bottom:2px solid rgba(255,200,100,.3);
+  box-shadow:0 10px 40px rgba(255,150,50,.15);
+}
+.luffy-banner img{
+  height:70px;width:70px;border-radius:50%;
+  object-fit:cover;border:2px solid #ffcc66;
+  box-shadow:0 0 25px rgba(255,200,100,.4);
+  animation:pulseGlow 2s ease-in-out infinite;
+  background:#1a1a2a;
+}
+.luffy-banner h1{
+  color:#ffdd99;font-size:1.5rem;font-weight:700;
+  letter-spacing:2px;text-shadow:0 0 20px rgba(255,200,100,.3);
+}
 .luffy-banner span{color:#ff8844}
-@keyframes pulseGlow{0%,100%{box-shadow:0 0 20px rgba(255,200,100,.2);transform:scale(1)}50%{box-shadow:0 0 40px rgba(255,200,100,.4);transform:scale(1.03)}}
+@keyframes pulseGlow{
+  0%,100%{box-shadow:0 0 20px rgba(255,200,100,.3);transform:scale(1)}
+  50%{box-shadow:0 0 45px rgba(255,200,100,.7);transform:scale(1.05)}
+}
+
 .reporter-grid{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center}
-.card{background:rgba(0,0,0,.6);backdrop-filter:blur(10px);border-radius:2rem;padding:2rem 1.8rem;box-shadow:0 20px 35px -12px rgba(0,0,0,.8);border:none}
+.card{
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(14px);
+  border-radius:2rem;padding:2rem 1.8rem;
+  box-shadow:0 20px 50px -12px rgba(0,0,0,.9),0 0 40px rgba(100,50,200,.1);
+  border:1px solid rgba(255,255,255,.06);
+  animation:cardEntrance 1s ease-out;
+}
 .user-zone{flex:2.2;min-width:300px}
-.admin-zone{flex:1.4;min-width:300px;background:rgba(0,0,0,.7);backdrop-filter:blur(14px)}
-.logo{font-size:2.8rem;font-weight:800;background:linear-gradient(135deg,#EEE,#AAA,#FFF);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.3rem}
+.admin-zone{flex:1.4;min-width:300px;background:rgba(0,0,0,.75)}
+
+.logo{
+  font-size:2.8rem;font-weight:800;
+  background:linear-gradient(135deg,#EEE,#AAA,#FFF,#CCC);
+  background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:-.02em;margin-bottom:.3rem;
+  animation:rainbowText 6s linear infinite;
+}
 .tagline{color:#ddd;font-weight:500;font-size:.9rem;margin-bottom:1.5rem;padding-left:.9rem}
+
 .quick-btns{display:flex;flex-direction:column;gap:10px;margin-bottom:1.5rem}
-.quick-btns button{padding:.9rem 1rem;border-radius:2rem;border:none;font-weight:700;font-size:.8rem;cursor:pointer;color:#fff;text-align:left;transition:.2s}
-.quick-btns button:hover{transform:scale(.97)}
+.quick-btns button{
+  padding:.9rem 1rem;border-radius:2rem;border:none;
+  font-weight:700;font-size:.8rem;cursor:pointer;color:#fff;
+  text-align:left;transition:.25s;position:relative;overflow:hidden;
+}
+.quick-btns button::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.15) 50%,transparent 70%);
+  transform:translateX(-100%);transition:transform .5s;
+}
+.quick-btns button:hover::after{transform:translateX(100%)}
+.quick-btns button:hover{transform:scale(.97);box-shadow:0 8px 25px rgba(0,0,0,.5)}
 .btn-victim{background:linear-gradient(100deg,#8b1a1a,#4a0808);border:1px solid #f44}
 .btn-parent{background:linear-gradient(100deg,#1a4a6e,#0a2a4a);border:1px solid #48f}
 .btn-business{background:linear-gradient(100deg,#5a3a1a,#3a2a0a);border:1px solid #fa4}
 .btn-admin-msg{background:linear-gradient(100deg,#4a1a4a,#2a0a2a);border:1px solid #c6f}
+
 .input-group{margin-bottom:1.2rem}
 .input-group label{display:block;color:#ddd;font-weight:500;margin-bottom:.4rem;font-size:.85rem}
-.input-group input{width:100%;background:rgba(20,18,25,.9);border:none;border-radius:2rem;padding:.8rem 1.2rem;color:#fff;font-size:.95rem;font-family:monospace;outline:none;transition:.25s}
-.input-group input:focus{box-shadow:0 0 0 2px rgba(200,200,200,.4);background:#1a1a2a}
-.btn-primary{background:linear-gradient(100deg,#3a3a3a,#1a1a1a);border:none;width:100%;padding:.8rem;border-radius:3rem;font-weight:800;font-size:1rem;color:#fff;cursor:pointer;transition:.2s}
-.btn-primary:hover{background:linear-gradient(100deg,#555,#2a2a2a);transform:translateY(-2px)}
-.coding-message-container{margin-top:1.5rem;background:rgba(0,0,0,.6);border-radius:1.8rem;padding:1rem}
-.generated-message{background:#0a0a0acc;border-radius:1.5rem;padding:1.2rem;font-family:'Courier New',monospace;font-size:.75rem;line-height:1.5;color:#f0f0f0;white-space:pre-wrap;max-height:450px;overflow-y:auto}
-.typing-cursor{display:inline-block;width:2px;height:1.2rem;background:#f44;vertical-align:middle;animation:blink 1s step-end infinite}
+.input-group input{
+  width:100%;background:rgba(20,18,25,.9);
+  border:1px solid rgba(255,255,255,.08);border-radius:2rem;
+  padding:.8rem 1.2rem;color:#fff;font-size:.95rem;
+  font-family:monospace;outline:none;transition:.25s;
+}
+.input-group input:focus{
+  box-shadow:0 0 0 2px rgba(200,200,200,.4);
+  background:#1a1a2a;border-color:rgba(255,200,100,.4);
+}
+
+.btn-primary{
+  background:linear-gradient(100deg,#3a3a3a,#1a1a1a);
+  border:1px solid rgba(255,255,255,.1);
+  width:100%;padding:.9rem;border-radius:3rem;
+  font-weight:800;font-size:1rem;color:#fff;cursor:pointer;
+  transition:.25s;
+}
+.btn-primary:hover{
+  background:linear-gradient(100deg,#555,#2a2a2a);
+  transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,100,50,.2);
+}
+
+.coding-message-container{
+  margin-top:1.5rem;background:rgba(0,0,0,.7);
+  border-radius:1.8rem;padding:1rem;
+  border:1px solid rgba(255,255,255,.06);
+}
+.generated-message{
+  background:#0a0a0acc;border-radius:1.5rem;padding:1.2rem;
+  font-family:'Courier New',monospace;font-size:.75rem;
+  line-height:1.5;color:#f0f0f0;white-space:pre-wrap;
+  max-height:450px;overflow-y:auto;
+  border-left:3px solid #ff4444;
+}
+.typing-cursor{
+  display:inline-block;width:2px;height:1.2rem;
+  background:#f44;vertical-align:middle;
+  animation:blink 1s step-end infinite;
+  box-shadow:0 0 8px #f44;
+}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
 .btn-icon-group{display:flex;gap:12px;margin-top:1rem}
-.btn-secondary{background:#2c2e3e;border:none;padding:.6rem;border-radius:2rem;font-weight:600;color:#fd9;cursor:pointer;flex:1}
-.btn-wa{background:#25D366;color:#000}
-.badge-admin{background:#444;padding:.2rem .8rem;border-radius:2rem;font-size:.7rem;color:#fd6}
-.admin-lock{background:#111;border-radius:2rem;padding:.8rem;margin-bottom:1rem}
-.admin-lock input{background:#2a2a2a;border:none;border-radius:2rem;padding:.5rem 1rem;color:#fff;width:70%}
-.admin-lock input::placeholder{color:#666}
-.admin-lock button{background:#666;border:none;border-radius:2rem;padding:.5rem 1rem;font-weight:bold;cursor:pointer;color:#fff}
+.btn-secondary{
+  background:#2c2e3e;border:none;padding:.7rem;
+  border-radius:2rem;font-weight:600;color:#fd9;
+  cursor:pointer;flex:1;transition:.2s;
+}
+.btn-secondary:hover{background:#3c3e4e;transform:translateY(-2px)}
+.btn-wa{background:#25D366;color:#000;font-weight:800}
+.btn-wa:hover{background:#1fa850}
+
+.badge-admin{
+  background:linear-gradient(100deg,#aa2244,#661133);
+  padding:.25rem .9rem;border-radius:2rem;
+  font-size:.7rem;color:#ffd966;font-weight:700;
+  box-shadow:0 0 15px rgba(255,50,80,.4);
+}
+
+.admin-lock{
+  background:rgba(0,0,0,.6);border-radius:2rem;
+  padding:.8rem;margin-bottom:1rem;
+  border:1px solid rgba(255,255,255,.08);
+}
+.admin-lock label{color:#ffbc8c}
+.admin-lock input{
+  background:#2a2a2a;border:none;border-radius:2rem;
+  padding:.5rem 1rem;color:#fff;width:70%;
+  outline:none;font-family:monospace;letter-spacing:.2em;
+}
+.admin-lock input::placeholder{color:#666;letter-spacing:0}
+.admin-lock button{
+  background:linear-gradient(100deg,#666,#444);
+  border:none;border-radius:2rem;padding:.5rem 1rem;
+  font-weight:bold;cursor:pointer;color:#fff;transition:.2s;
+}
+.admin-lock button:hover{background:linear-gradient(100deg,#888,#555)}
+
 .admin-content{display:none}
-.admin-content.active{display:block}
-.admin-gen-area{background:#1a0a1a;border-radius:1.2rem;padding:1rem;margin:.8rem 0;border-left:3px solid #c6f}
-.support-item{background:#1e1a1fcc;border-radius:1.2rem;padding:.8rem;margin-bottom:.8rem;font-family:'Courier New',monospace;font-size:.65rem;color:#f5cfb5;word-break:break-word;border-left:3px solid #f44}
+.admin-content.active{display:block;animation:cardEntrance .5s ease}
+
+.admin-gen-area{
+  background:linear-gradient(160deg,#1a0a1a,#0a0a2a);
+  border-radius:1.2rem;padding:1rem;margin:.8rem 0;
+  border-left:3px solid #c6f;
+  box-shadow:0 0 20px rgba(200,100,255,.15);
+}
+.admin-gen-area input{
+  background:#1f1a24;border:1px solid rgba(200,100,255,.2);
+  border-radius:2rem;padding:10px;color:#fff;outline:none;
+}
+
+.support-item{
+  background:rgba(30,26,31,.9);border-radius:1.2rem;
+  padding:.8rem;margin-bottom:.8rem;
+  font-family:'Courier New',monospace;font-size:.65rem;
+  color:#f5cfb5;word-break:break-word;
+  border-left:3px solid #f44;transition:.2s;
+}
+.support-item:hover{background:rgba(40,36,41,.95);transform:translateX(3px)}
 .support-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}
-.support-actions button{background:#5a2e2e;border:none;color:#fff;border-radius:1rem;padding:.2rem .8rem;cursor:pointer}
-textarea.admin-msg-input{width:100%;background:#1f1a24;border-radius:1.2rem;padding:.7rem;border:none;color:#fff;margin:.5rem 0;font-family:monospace}
-hr{margin:1rem 0;border-color:#555}
+.support-actions button{
+  background:#5a2e2e;border:none;color:#fff;
+  border-radius:1rem;padding:.25rem .8rem;cursor:pointer;
+  font-size:.65rem;font-weight:600;transition:.2s;
+}
+.support-actions button:hover{background:#7a3e3e}
+
+textarea.admin-msg-input{
+  width:100%;background:#1f1a24;border-radius:1.2rem;
+  padding:.7rem;border:1px solid rgba(255,255,255,.1);
+  color:#fff;margin:.5rem 0;font-family:monospace;
+  outline:none;resize:vertical;
+}
+hr{margin:1rem 0;border:none;border-top:1px solid rgba(255,255,255,.1)}
 .small-note{font-size:.65rem;color:#ba8;text-align:center;margin-top:1rem}
-.global-lock{position:fixed;inset:0;background:rgba(0,0,0,.95);backdrop-filter:blur(20px);z-index:1000;display:flex;align-items:center;justify-content:center}
-.global-lock-inner{background:#111;padding:2rem;border-radius:2rem;text-align:center;max-width:350px;border:1px solid #333}
-.global-lock-inner h2{color:#ffcc88;font-weight:700}
-.global-lock-inner p{color:#ccc;margin:8px 0}
-.global-lock-inner input{padding:12px;width:100%;border-radius:2rem;border:none;margin:12px 0;text-align:center;background:#1a1a1a;color:#fff}
-.global-lock-inner button{background:#555;border:none;padding:10px 20px;border-radius:2rem;color:#fff;font-weight:bold;cursor:pointer}
-#globalErrorMsg{color:#f86;margin-top:12px}
-@media(max-width:850px){.card{padding:1.5rem}.logo{font-size:2rem}.luffy-banner h1{font-size:1.1rem}.luffy-banner img{height:55px;width:55px}.generated-message{font-size:.6rem;max-height:300px}.quick-btns button{font-size:.7rem}body{padding-bottom:5rem}}
+
+@media(max-width:850px){
+  .card{padding:1.5rem}
+  .logo{font-size:2rem}
+  .luffy-banner h1{font-size:1.1rem}
+  .luffy-banner img{height:55px;width:55px}
+  .generated-message{font-size:.6rem;max-height:300px}
+  .quick-btns button{font-size:.7rem}
+  body{padding-bottom:6rem}
+  .xmas-card{padding:2.2rem 1.6rem}
+  .xmas-card h2{font-size:1.5rem}
+  .tree{font-size:2.5rem}
+  .ornament{width:45px;height:45px}
+}
 </style>
 </head>
 <body>
 
+<!-- FOND -->
 <div class="bg-image"></div>
 <div class="overlay-light"></div>
 
@@ -119,16 +477,32 @@ hr{margin:1rem 0;border-color:#555}
   <source src="ma_musique.mp3.m4a" type="audio/mp4">
 </audio>
 
+<!-- ================= ACCUEIL NOËL ================= -->
 <div id="globalLockScreen" class="global-lock">
-  <div class="global-lock-inner">
-    <h2>🔐 ACCÈS ZETSU</h2>
-    <p>Entrez le code d'accès au site</p>
-    <input type="password" id="globalPassInput" placeholder="Code d'accès">
-    <button id="globalUnlockBtn">VALIDER</button>
+  <div class="stars"></div>
+
+  <div class="garland">
+    <i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <div class="snow" id="snowContainer"></div>
+
+  <div class="tree left">🎄</div>
+  <div class="tree right">🎄</div>
+
+  <div class="xmas-card">
+    <div class="ornament"></div>
+    <div class="santa">🎅</div>
+    <h2>JOYEUX NOËL</h2>
+    <p class="subtitle">🔐 Accès ZETSU sécurisé</p>
+    <input type="password" id="globalPassInput" placeholder="CODE D'ACCÈS" maxlength="10">
+    <button id="globalUnlockBtn">✨ DÉVERROUILLER ✨</button>
     <div id="globalErrorMsg"></div>
   </div>
 </div>
 
+<!-- ================= SITE PRINCIPAL ================= -->
 <div id="mainSiteContent" style="display:none;">
   <div class="zetsu-world">
     <div class="luffy-banner">
@@ -164,146 +538,4 @@ hr{margin:1rem 0;border-color:#555}
 
         <button id="generateCustomBtn" class="btn-primary">🔴 GÉNÉRER AVEC CES INFOS</button>
 
-        <div id="messageZone" style="margin-top:1.5rem;display:none;">
-          <div class="coding-message-container">
-            <div id="dynamicMessageBox" class="generated-message"></div>
-            <div class="btn-icon-group">
-              <button id="copyFinalMsg" class="btn-secondary">📋 COPIER</button>
-              <button id="whatsappFinalBtn" class="btn-secondary btn-wa">💬 WHATSAPP</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card admin-zone">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-          <h3 style="color:#ff9f6e;">🛡️ ESPACE ADMIN</h3>
-          <span class="badge-admin">ZETSU VAULT</span>
-        </div>
-        <div class="admin-lock">
-          <label style="color:#ffbc8c;">🔐 Code admin :</label>
-          <div style="display:flex;gap:.4rem;margin-top:6px;">
-            <input type="password" id="adminCodeInput" placeholder="••••">
-            <button id="unlockAdminBtn">Déverrouiller</button>
-          </div>
-          <div id="adminError" style="color:#ff7a5c;font-size:.7rem;margin-top:6px;"></div>
-        </div>
-
-        <div id="adminProtectedPanel" class="admin-content">
-          <div class="admin-gen-area">
-            <label style="color:#cc66ff;font-weight:700;">⚡ GÉNÉRATEUR ADMIN ULTRA PUISSANT</label>
-            <div style="display:flex;gap:8px;margin:10px 0;">
-              <input type="text" id="adminQuickNumber" placeholder="+Numéro" style="flex:2;background:#1f1a24;border:none;border-radius:2rem;padding:10px;color:#fff;">
-              <button id="generateUltraPowerfulBtn" style="background:#6a1a6a;border:none;border-radius:2rem;padding:.8rem 1.5rem;color:#fff;font-weight:bold;cursor:pointer;">ULTRA +</button>
-            </div>
-            <div id="ultraMessagePreview" style="font-family:'Courier New',monospace;font-size:.6rem;color:#ffddbb;white-space:pre-wrap;max-height:150px;overflow-y:auto;background:#0a0a0a;padding:10px;border-radius:1rem;"></div>
-          </div>
-          <hr>
-          <label style="color:#ddd;">📌 Ajouter un support personnalisé</label>
-          <textarea id="newSupportText" class="admin-msg-input" rows="2" placeholder="WHATSAPP SUPPORT, I am writing to you because..."></textarea>
-          <button id="addSupportBtn" class="btn-primary" style="background:#5a2e2e;">➕ DÉPOSER</button>
-          <hr>
-          <div><strong style="color:#ff9f6e;">📚 SUPPORTS OFFICIELS</strong></div>
-          <div id="adminSupportsList" style="max-height:200px;overflow-y:auto;margin-top:12px;"></div>
-          <button id="clearAllAdminBtn" style="background:#3a1a1a;width:100%;margin-top:12px;border:none;border-radius:2rem;padding:6px;color:#fff;cursor:pointer;">🗑️ TOUT EFFACER</button>
-          <div class="small-note">Accès réservé</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="joy-boy-footer">
-  <div class="joy-boy-text">JOY BOY</div>
-</div>
-
-<script>
-const GLOBAL_SITE_CODE = "2022";
-const ADMIN_SECRET = "2211";
-let adminUnlocked = false;
-let adminSupports = [];
-let currentPowerfulMsg = "";
-
-const globalLockDiv   = document.getElementById('globalLockScreen');
-const mainContent     = document.getElementById('mainSiteContent');
-const globalPassInput = document.getElementById('globalPassInput');
-const globalUnlockBtn = document.getElementById('globalUnlockBtn');
-const globalErrorMsg  = document.getElementById('globalErrorMsg');
-const bgMusic         = document.getElementById('bgMusic');
-
-globalUnlockBtn.addEventListener('click', () => {
-  if (globalPassInput.value.trim() === GLOBAL_SITE_CODE){
-    globalLockDiv.style.display = 'none';
-    mainContent.style.display = 'block';
-    tryAutoPlayMusic();
-  } else {
-    globalErrorMsg.innerText = "Code incorrect. Accès refusé.";
-  }
-});
-globalPassInput.addEventListener('keyup', e => { if (e.key === 'Enter') globalUnlockBtn.click(); });
-
-function tryAutoPlayMusic(){
-  bgMusic.play().catch(()=>{});
-  document.body.addEventListener('click', () => bgMusic.play().catch(()=>{}), { once:true });
-}
-
-function buildVictimMessage(n,e,nm){return `WHATSAPP SECURITY TEAM,\n\nI am writing to you because I am genuinely scared and angry. This number ${n} has been harassing me for weeks. They send me death threats, they call me at 3am, they pretend to be the police. I can't sleep anymore.\n\nI have screenshots of everything. I have call logs. I have voice messages where they threaten to kill my family.\n\nPlease, I am begging you, BLOCK THIS NUMBER PERMANENTLY.\n\nSincerely,\n${nm}\n${e}`;}
-function buildParentMessage(n,e,nm){return `WHATSAPP SUPPORT,\n\nThis is about my child. Someone is using this number ${n} to send threats and inappropriate messages to my 14-year-old daughter. She is traumatized.\n\nPlease BLOCK THIS NUMBER. This person is a predator.\n\nA desperate parent,\n${nm}\n${e}`;}
-function buildBusinessMessage(n,e,nm){return `WHATSAPP BUSINESS TEAM,\n\nThis number ${n} is impersonating me, scamming my clients, stealing my reputation.\n\nPlease BLOCK THIS NUMBER. This person is destroying my life.\n\nSincerely,\n${nm}\n${e}\nPhone: ${n}`;}
-function buildAdminUltraMessage(n,e,nm){const c="ZETSU-"+Math.floor(Math.random()*90000+10000);return `WHATSAPP SECURITY TEAM - URGENT CRIMINAL REPORT\n\nI am ${nm}, in extreme distress.\n\nI receive DEATH THREATS from: ${n}\n\nI have filed a police complaint.\n\nPlease BLOCK THIS NUMBER PERMANENTLY.\n\nSincerely,\n${nm}\n${e}\nCase: ${c}`;}
-
-const dynamicMsgBox = document.getElementById('dynamicMessageBox');
-async function animateCodingMessage(text, target){
-  document.getElementById('messageZone').style.display = 'block';
-  target.innerHTML = '';
-  let shown = '';
-  for (let i = 0; i < text.length; i++){
-    shown += text[i];
-    target.innerHTML = shown + '<span class="typing-cursor"></span>';
-    await new Promise(r => setTimeout(r, 4));
-  }
-  target.innerHTML = shown;
-  currentPowerfulMsg = text;
-}
-
-function getInfos(){
-  return {
-    num:   document.getElementById('reportNumber').value.trim() || "+221709000000",
-    email: document.getElementById('userEmail').value.trim()     || "victime@email.com",
-    name:  document.getElementById('userName').value.trim()      || "Jean Dupont"
-  };
-}
-
-document.getElementById('genVictimBtn').addEventListener('click', () => { const i=getInfos(); animateCodingMessage(buildVictimMessage(i.num,i.email,i.name), dynamicMsgBox); });
-document.getElementById('genParentBtn').addEventListener('click', () => { const i=getInfos(); animateCodingMessage(buildParentMessage(i.num,i.email,i.name), dynamicMsgBox); });
-document.getElementById('genBusinessBtn').addEventListener('click', () => { const i=getInfos(); animateCodingMessage(buildBusinessMessage(i.num,i.email,i.name), dynamicMsgBox); });
-document.getElementById('genAdminMsgBtn').addEventListener('click', () => { const i=getInfos(); animateCodingMessage(buildAdminUltraMessage(i.num,i.email,i.name), dynamicMsgBox); });
-document.getElementById('generateCustomBtn').addEventListener('click', () => { const i=getInfos(); animateCodingMessage(buildVictimMessage(i.num,i.email,i.name), dynamicMsgBox); });
-
-document.getElementById('copyFinalMsg').addEventListener('click', () => {
-  if (currentPowerfulMsg) navigator.clipboard.writeText(currentPowerfulMsg).then(()=>alert("Copié !")).catch(()=>alert("Erreur copie"));
-  else alert("Générez d'abord un message.");
-});
-document.getElementById('whatsappFinalBtn').addEventListener('click', () => {
-  if (currentPowerfulMsg) window.open(`https://wa.me/?text=${encodeURIComponent(currentPowerfulMsg)}`, '_blank');
-  else alert("Générez d'abord un message.");
-});
-
-function saveSupports(){ localStorage.setItem('zetsu_admin_supports_2211', JSON.stringify(adminSupports)); }
-function loadSupports(){
-  const stored = localStorage.getItem('zetsu_admin_supports_2211');
-  if (stored){ try{ adminSupports = JSON.parse(stored); }catch(e){ adminSupports = []; } }
-  if (!adminSupports.length){
-    adminSupports = [
-      "WHATSAPP SUPPORT, I am a victim of harassment. Please block this number.",
-      "URGENT: This number is threatening my child. Please block immediately.",
-      "FRAUD ALERT: This number is scamming my clients. Please block."
-    ];
-    saveSupports();
-  }
-  renderAdminList();
-}
-function renderAdminList(){
-  const c = document.getElementById('adminSupportsList');
-  if (!c) return;
-  if (!adminSupports.length){ c.innerHTML = '<div style="color:#ba8;padding:10px;">Aucun support.</
+        <div id="messageZone" style
